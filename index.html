@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>aria-focus-ring</title>
+  <style>
+    :root { --bg:#fafafa; --card:#ffffff; --fg:#18181b; --muted:#71717a; --accent:#2563eb; --border:#e4e4e7; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:'Inter',system-ui,sans-serif; background:var(--bg); color:var(--fg); padding:32px 16px; }
+    main { max-width:680px; margin:0 auto; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:24px; }
+    h1 { margin:0 0 6px; font-size:1.45rem; }
+    p { margin:0 0 18px; color:var(--muted); }
+    label { display:flex; flex-direction:column; gap:6px; margin-bottom:12px; font-size:0.86rem; color:var(--muted); }
+    input, textarea { background:var(--bg); color:var(--fg); border:1px solid var(--border); border-radius:8px; padding:9px 10px; font-size:0.95rem; font-family:inherit; }
+    button { background:var(--accent); color:#fff; border:0; border-radius:8px; padding:8px 14px; font-weight:600; cursor:pointer; margin-bottom:12px; }
+    pre { background:var(--bg); border:1px solid var(--border); border-radius:8px; padding:14px; overflow:auto; white-space:pre-wrap; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>aria-focus-ring</h1>
+    <p>Accessible focus-visible outline CSS generator and keyboard tester</p>
+    <label>Ring Color<input id="rc" type="color" value="#0284c7" /></label>
+     <label>Offset (px)<input id="off" type="number" value="3" /></label>
+     <pre id="out"></pre>
+  </main>
+  <script>
+    function go(){out.textContent=`:focus-visible {\n  outline: 2px solid ${rc.value};\n  outline-offset: ${off.value}px;\n}`;}rc.oninput=off.oninput=go;go();
+  </script>
+</body>
+</html>
